@@ -29,7 +29,13 @@ class AIContentModerator(gl.Contract):
             f"Content: \"{content}\""
         )
         
-        result = gl.call_llm(prompt)
+        def _get_moderation() -> str:
+            return gl.nondet.exec_prompt(prompt)
+            
+        result = gl.eq_principle.prompt_comparative(
+            _get_moderation,
+            principle="Both outcomes must have the exact same classification (SAFE or FLAGGED)."
+        )
         
         # Simple tracking of flagged material
         if result.strip().upper().startswith("FLAGGED"):

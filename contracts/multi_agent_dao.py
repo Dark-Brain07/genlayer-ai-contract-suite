@@ -29,7 +29,13 @@ class MultiAgentDAO(gl.Contract):
             "Keep your argument persuasive and under 50 words.\n\n"
             f"Proposal: {proposal_text}"
         )
-        optimist_view = gl.call_llm(opt_prompt)
+        def _get_optimist() -> str:
+            return gl.nondet.exec_prompt(opt_prompt)
+            
+        optimist_view = gl.eq_principle.prompt_comparative(
+            _get_optimist,
+            principle="Both arguments must convey a substantially similar positive outlook and focus on the same core benefits."
+        )
         
         # Phase 2: The Pessimist / Auditor Agent
         pes_prompt = (
@@ -38,7 +44,13 @@ class MultiAgentDAO(gl.Contract):
             "Keep your argument critical and under 50 words.\n\n"
             f"Proposal: {proposal_text}"
         )
-        pessimist_view = gl.call_llm(pes_prompt)
+        def _get_auditor() -> str:
+            return gl.nondet.exec_prompt(pes_prompt)
+            
+        pessimist_view = gl.eq_principle.prompt_comparative(
+            _get_auditor,
+            principle="Both arguments must identify the same critical negative risks and flaws."
+        )
         
         # Phase 3: The Judge Agent
         judge_prompt = (
@@ -49,7 +61,13 @@ class MultiAgentDAO(gl.Contract):
             "Weigh both sides objectively based on overall net benefit. "
             "Provide a final 1-to-2 sentence verdict. You MUST start your response with either 'APPROVED' or 'REJECTED'."
         )
-        final_verdict = gl.call_llm(judge_prompt)
+        def _get_judge() -> str:
+            return gl.nondet.exec_prompt(judge_prompt)
+            
+        final_verdict = gl.eq_principle.prompt_comparative(
+            _get_judge,
+            principle="Both verdicts must reach the exact same conclusion: either starting with APPROVED or REJECTED."
+        )
         
         if final_verdict.strip().upper().startswith("APPROVED"):
             self.approved_proposals += u256(1)

@@ -1,8 +1,8 @@
 # GenLayer Intelligent Contracts Showcase 🚀
 
-This repository contains three high-value, production-ready Intelligent Contracts built for the GenLayer testnet. These contracts specifically leverage GenLayer's unique GenVM non-deterministic execution to create advanced on-chain AI workflows.
+This repository contains three high-value, production-ready Intelligent Contracts built for the GenLayer testnet. These contracts specifically showcase GenLayer's unique `gl.nondet.exec_prompt` and how to achieve semantic consensus using the **Equivalence Principle** (`gl.eq_principle.prompt_comparative`).
 
-**Goal:** Built to maximize score in the GenLayer Incentivized Builder Program utilizing unique architecture like multi-agent debate and subjective intelligence.
+**Goal:** Built to demonstrate canonical on-chain AI workflows like multi-agent debate and subjective intelligence, ensuring full compatibility with GenLayer's Optimistic Democracy consensus mechanism.
 
 ## 📁 Included Smart Contracts
 
@@ -18,8 +18,8 @@ A financial sentiment oracle designed for prediction markets or automated tradin
 
 ### 3. `multi_agent_dao.py` (⭐️ Premium Contract)
 An advanced intelligent contract simulating a boardroom debate.
-*   **Feature:** Executes a multi-agent prompt-chaining loop within a single transaction. It spawns an Optimist Agent, an Auditor Agent, and a Judge Agent to reach a safe DAO consensus.
-*   **Why it's valuable:** Demonstrates highly complex state management and multi-LLM orchestration unique to GenLayer. 
+*   **Feature:** Executes a multi-agent prompt-chaining loop within a single transaction. It spawns an Optimist Agent, an Auditor Agent, and a Judge Agent.
+*   **Why it's valuable:** Demonstrates highly complex state management and multi-LLM orchestration unique to GenLayer. It properly wraps all non-deterministic calls in `gl.eq_principle` guards so that validators can reach consensus on the final verdict despite variations in the generated debate text.
 
 ---
 

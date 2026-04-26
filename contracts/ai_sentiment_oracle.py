@@ -29,7 +29,13 @@ class AISentimentOracle(gl.Contract):
             f"Text: \"{text}\""
         )
         
-        response = gl.call_llm(prompt)
+        def _get_sentiment() -> str:
+            return gl.nondet.exec_prompt(prompt)
+            
+        response = gl.eq_principle.prompt_comparative(
+            _get_sentiment,
+            principle="Both responses must assign the identical numerical SCORE and express functionally equivalent sentiment analysis."
+        )
         self.latest_analysis = response
         
         # Attempt to parse the score for state storage
